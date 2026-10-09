@@ -1,0 +1,11 @@
+services:
+  crop-doctor:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file: .env
+    volumes:
+      - crop-data:/app/runtime
+    restart: unless-stopped
+volumes:
+  crop-data:
