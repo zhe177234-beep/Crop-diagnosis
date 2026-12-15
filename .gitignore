@@ -4,3 +4,13 @@ __pycache__/
 .pytest_cache/
 runtime/
 *.zip
+
+# ML data & artifacts (see docs/model-training-plan.md)
+ml/data/raw/
+ml/data/*.manifest.csv
+ml/data/*.split.csv
+ml/reports/*
+!ml/reports/.gitkeep
+*.onnx
+*.pt
+*.pth
