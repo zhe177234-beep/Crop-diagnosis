@@ -18,5 +18,9 @@
     "E1 efficientnet_v2_s",
     "E2 convnext_tiny",
     "E3 cross-domain eval"
-  ]
+  ],
+  "batch_size": 32,
+  "weight_decay": 0.0001,
+  "patience": 7,
+  "pretrained": true
 }

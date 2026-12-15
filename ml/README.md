@@ -32,3 +32,43 @@ python ml/scripts/split_dataset.py ml/data/plantvillage.manifest.csv --seed 42
 
 去重感知哈希、训练/评测脚本（宏平均 F1、混淆矩阵、校准与拒识）、
 ONNX 导出与 FastAPI 集成，按规划 §5.3 的 E0→E6 顺序推进。
+
+## 训练与评测（第二阶段）
+
+训练依赖与 Web 应用分离，先按本机 CUDA/CPU 环境安装 PyTorch，再安装：
+
+```bash
+pip install -r ml/requirements-ml.txt
+```
+
+训练基线模型（清单必须已经包含 train/val/test 划分）：
+
+```bash
+python ml/scripts/train.py \
+  --manifest ml/data/plantvillage.split.csv \
+  --image-root /path/to/PlantVillage/tomato \
+  --config ml/configs/baseline.json \
+  --out ml/reports/E0
+```
+
+评测并生成 `report.json`、`report.md`、`predictions.csv`：
+
+```bash
+python ml/scripts/evaluate.py \
+  --checkpoint ml/reports/E0/best.pt \
+  --manifest ml/data/plantvillage.split.csv \
+  --image-root /path/to/PlantVillage/tomato \
+  --split test \
+  --out ml/reports/E0/test
+```
+
+导出 ONNX：
+
+```bash
+python ml/scripts/export_onnx.py \
+  --checkpoint ml/reports/E0/best.pt \
+  --out ml/reports/E0/model.onnx
+```
+
+评测报告包含准确率、宏平均 F1、每类 Precision/Recall/F1、混淆矩阵、
+Top-3 准确率、ECE 校准误差、未知拒识覆盖率与接受样本准确率。

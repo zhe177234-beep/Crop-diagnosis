@@ -1,0 +1,8 @@
+# Training/evaluation only; the FastAPI app does not need these.
+# Install the PyTorch build matching your CUDA/CPU environment first:
+# https://pytorch.org/get-started/locally/
+torch>=2.2
+torchvision>=0.17
+Pillow>=10.0
+onnx>=1.16
+onnxruntime>=1.18
