@@ -1,0 +1,46 @@
+{
+  "crop": "tomato",
+  "labels": [
+    {
+      "label": "bacterial_spot",
+      "label_zh": "疑似细菌性斑点病"
+    },
+    {
+      "label": "early_blight",
+      "label_zh": "疑似早疫病"
+    },
+    {
+      "label": "late_blight",
+      "label_zh": "疑似晚疫病"
+    },
+    {
+      "label": "leaf_mold",
+      "label_zh": "疑似叶霉病"
+    },
+    {
+      "label": "septoria_leaf_spot",
+      "label_zh": "疑似斑枯病"
+    },
+    {
+      "label": "spider_mites",
+      "label_zh": "疑似二斑叶螨危害"
+    },
+    {
+      "label": "target_spot",
+      "label_zh": "疑似靶斑病"
+    },
+    {
+      "label": "yellow_leaf_curl_virus",
+      "label_zh": "疑似黄化曲叶病毒病"
+    },
+    {
+      "label": "mosaic_virus",
+      "label_zh": "疑似花叶病毒病"
+    },
+    {
+      "label": "healthy",
+      "label_zh": "未见明显病斑"
+    }
+  ],
+  "unknown": "produced by rejection, not a training class"
+}
